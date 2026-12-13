@@ -1,0 +1,19 @@
+{
+  "name": "wyrd-deck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wyrd Deck and Rank & Ruin: two card games, one server with accounts and live multiplayer.",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

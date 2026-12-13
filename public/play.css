@@ -1,0 +1,93 @@
+/* Live table — layers on top of tactics/style.css (same tokens and cards). */
+
+.room-chip {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12px; font-weight: 700; letter-spacing: .16em;
+  background: var(--blue-tint); border: 1px solid #cfe0ff; color: var(--blue-600);
+  border-radius: var(--radius-pill); padding: 7px 13px;
+}
+
+.match-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; padding: 2px 0 10px; flex-shrink: 0;
+}
+.seat {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius-pill); padding: 7px 14px;
+  box-shadow: var(--shadow-sm); min-width: 0;
+}
+.seat-you { border-left: 3px solid var(--blue); }
+.seat-foe { border-left: 3px solid #f0a3ad; }
+.seat-label {
+  font-size: 9.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.seat-name {
+  font-size: 13px; font-weight: 700; color: var(--ink);
+  max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.seat-stats { font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.turn-indicator {
+  font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius-pill); padding: 8px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.turn-indicator.you { color: var(--blue-600); border-color: #bcd2f7; background: var(--blue-tint); }
+.turn-indicator.foe { color: #a8242f; border-color: #f3c8ce; background: #fdecee; }
+
+.prompt {
+  text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  padding: 2px 0 6px; min-height: 22px;
+}
+.prompt.error { color: var(--bad); font-weight: 700; }
+.prompt strong { color: var(--ink); }
+
+.slot.mine { cursor: pointer; }
+.slot.targetable {
+  border-color: var(--good); border-style: solid; background: #eefaf3;
+  box-shadow: 0 0 0 3px rgba(15, 157, 88, .18); cursor: pointer;
+}
+.slot.pending {
+  border-color: var(--blue); border-style: solid; background: #f2f7ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .16); cursor: pointer;
+}
+.slot.selected {
+  border-color: var(--blue); border-style: solid; background: #f4f8ff;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, .28);
+}
+
+.hand.empty { color: var(--ink-3); font-size: 12.5px; padding: 18px; }
+
+.waiting {
+  position: fixed; inset: 0; z-index: 950;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(240, 245, 252, .84);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.waiting[hidden] { display: none; }
+.waiting-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); padding: clamp(22px, 4vw, 36px); max-width: 440px;
+  width: 100%; text-align: center;
+}
+.waiting-card h2 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.03em; font-weight: 800; }
+.waiting-card p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; }
+.big-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: clamp(28px, 7vw, 40px); font-weight: 800; letter-spacing: .26em;
+  color: var(--ink); background: var(--panel-2); border: 1px dashed var(--line-strong);
+  border-radius: var(--radius); padding: 14px 8px 14px 14px; margin: 12px 0 14px;
+}
+
+@media (max-width: 640px) {
+  .match-bar { gap: 6px; }
+  .seat { padding: 6px 10px; gap: 6px; }
+  .seat-label { display: none; }
+  .seat-name { max-width: 76px; font-size: 12px; }
+  .seat-stats { font-size: 10.5px; }
+  .turn-indicator { order: 3; width: 100%; text-align: center; padding: 6px 12px; }
+  .room-chip { display: none; }
+}

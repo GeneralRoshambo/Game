@@ -3,23 +3,51 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>Card Crawl: Wyrd Deck</title>
+<title>Wyrd Deck — a card battler roguelite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 <div id="app">
 
+  <header class="site-nav">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">Wyrd Deck<small>Card battler roguelite</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="/lobby">Lobby</a>
+      <a href="/tactics/">Tactics</a>
+      <a href="/">Home</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="/signin">Sign in</a>
+    </div>
+  </header>
+
   <!-- TITLE SCREEN -->
   <section id="screen-title" class="screen active">
     <div class="title-wrap">
-      <h1>WYRD DECK<span class="sub">a card-battler roguelite</span></h1>
+      <p class="eyebrow">Card battler · Roguelite</p>
+      <h1>Wyrd <span class="outline">deck</span>.</h1>
+      <p class="lede">A real 52-card deck. Build poker hands. Slay fantasy foes. Six stages, five relics, one run.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-lg" id="btn-start">Start run</button>
+        <a class="btn btn-lg" href="/lobby">Play a duel</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-label">Cards</span><span class="stat-value">52</span></div>
+        <div class="stat"><span class="stat-label">Hand types</span><span class="stat-value">9</span></div>
+        <div class="stat"><span class="stat-label">Stages</span><span class="stat-value">6</span></div>
+      </div>
       <p class="best-line" id="best-line">Best stage reached: 1</p>
-      <button class="btn btn-lg" id="btn-start">Start Run</button>
       <label class="settings-row">
         <input type="checkbox" id="chk-reduce-motion" />
         Reduce motion effects
       </label>
-      <p class="hint">A real 52-card deck. Build poker hands. Slay fantasy foes.</p>
+      <p class="hint">Prefer a tactical duel on a 3×3 board? <a href="/tactics/">Play Rank &amp; Ruin</a>.</p>
     </div>
   </section>
 
@@ -51,13 +79,14 @@
 
     <div class="action-row">
       <button class="btn" id="btn-clear">Clear</button>
-      <button class="btn btn-primary" id="btn-play">Play Hand</button>
+      <button class="btn btn-primary" id="btn-play">Play hand</button>
     </div>
   </section>
 
   <!-- EVENT / SHOP SCREEN -->
   <section id="screen-event" class="screen">
     <div class="panel-wrap">
+      <p class="eyebrow">Roadside shrine</p>
       <h2 id="event-title">A Wandering Trader</h2>
       <p id="event-desc" class="event-desc"></p>
       <div class="choice-row" id="event-choices"></div>
@@ -67,7 +96,8 @@
   <!-- REWARD SCREEN -->
   <section id="screen-reward" class="screen">
     <div class="panel-wrap">
-      <h2>Victory! Choose a Reward</h2>
+      <p class="eyebrow">Victory</p>
+      <h2>Choose a reward</h2>
       <div class="choice-row" id="reward-choices"></div>
       <button class="btn" id="btn-skip-reward">Skip</button>
     </div>
@@ -76,9 +106,13 @@
   <!-- END SCREEN -->
   <section id="screen-end" class="screen">
     <div class="title-wrap">
+      <p class="eyebrow">Run over</p>
       <h1 id="end-title">Run Over</h1>
       <p id="end-desc" class="hint"></p>
-      <button class="btn btn-lg" id="btn-restart">Play Again</button>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-lg" id="btn-restart">Play again</button>
+        <a class="btn btn-lg" href="/">Back to home</a>
+      </div>
     </div>
   </section>
 

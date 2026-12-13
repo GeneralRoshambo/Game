@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wyrd Deck — two card games, one table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-text">Wyrd Deck<small>Community card games</small></span>
+  </a>
+  <nav class="nav-links">
+    <a href="/game">Wyrd Deck</a>
+    <a href="/tactics/">Rank &amp; Ruin</a>
+    <a href="#cards">Cards</a>
+    <a href="#how">How it works</a>
+    <a href="/lobby">Lobby</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-sm" href="/signin">Sign in</a>
+    <a class="btn btn-sm btn-primary" href="/signup">Play free</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="chip"><span class="dot"></span>Live on the web</span>
+          <span class="chip">Set 01 · <strong>Four suits</strong></span>
+          <span class="chip">Free to play</span>
+        </div>
+        <h1 class="hero-title">Collect the <span class="outline">wyrd</span>.<br />Build your deck.</h1>
+        <p class="lede">Two card games in one place: a 52-card poker battler and a 3×3 tactical duel. Play a solo run against the AI, or sign in and take a seat across from a real player.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="/signup">Play free</a>
+          <a class="btn btn-lg" href="#cards">Explore the cards</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-label">Cards live</span><span class="stat-value" id="stat-cards">32</span></div>
+          <div class="stat"><span class="stat-label">Suits</span><span class="stat-value" id="stat-suits">4</span></div>
+          <div class="stat"><span class="stat-label">Game modes</span><span class="stat-value">2</span></div>
+        </div>
+        <p class="muted" style="margin-top:16px">No purchases. Starter deck included. 4–8 minute matches.</p>
+      </div>
+      <div class="card-stack" id="hero-stack" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">How a match works</p>
+            <h2>Three turns to a broken shield.</h2>
+          </div>
+          <a class="btn" href="/tactics/">Read the full rules</a>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h3>Build a 40-card deck</h3>
+            <p>Every card has a suit and a rank. Rank sets the mana cost. Four suits: Hearts heal, Clubs pressure, Diamonds build, Spades remove.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h3>Take the 3×3 board</h3>
+            <p>Deploy to your home row. Move left, right, advance or retreat. Higher rank wins a fight. Equal ranks destroy both creatures.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h3>Break their shields</h3>
+            <p>Only the centre lane reaches the enemy player. Each direct hit destroys one of three Shields. Take the last one and the match is yours.</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="split">
+          <div>
+            <h3>Wyrd Deck — the roguelite</h3>
+            <p>Draw a real 52-card deck, build poker hands and hit fantasy enemies. Six stages, five relics, one run. Run it solo in the browser.</p>
+            <p style="margin-top:12px"><a href="/game">Play Wyrd Deck →</a></p>
+          </div>
+          <div>
+            <h3>Rank &amp; Ruin — the duel</h3>
+            <p>A tactical 3×3 card duel with a 40-card deck, a card creator and a short roguelite run. This is the game you play against another person.</p>
+            <p style="margin-top:12px"><a href="/tactics/">Play Rank &amp; Ruin →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cards">
+    <div class="wrap">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Card showcase</p>
+            <h2>Every card in the deck.</h2>
+            <p class="muted" id="card-note">Reading the live card data…</p>
+          </div>
+          <div class="filters" id="suit-filters"></div>
+        </div>
+        <div class="tcg-grid" id="card-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel" style="text-align:center">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 style="margin-bottom:10px">Open a table. Share the code.</h2>
+        <p style="max-width:560px;margin:0 auto 22px">Create an account, open a room in the lobby and send the six-character code to a friend. The server runs the match, so both players see the same board.</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-primary btn-lg" href="/signup">Create an account</a>
+          <a class="btn btn-lg" href="/signin">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Wyrd Deck · Rank &amp; Ruin</span>
+    <nav>
+      <a href="/game">Wyrd Deck</a>
+      <a href="/tactics/">Rank &amp; Ruin</a>
+      <a href="/lobby">Lobby</a>
+      <a href="/signin">Sign in</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/home.js"></script>
+</body>
+</html>

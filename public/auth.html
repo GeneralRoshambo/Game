@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign in — Wyrd Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-text">Wyrd Deck<small>Community card games</small></span>
+  </a>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/game">Wyrd Deck</a>
+    <a href="/tactics/">Rank &amp; Ruin</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-sm" href="/lobby">Lobby</a>
+  </div>
+</header>
+
+<main class="auth-shell">
+  <div class="wrap auth-grid">
+    <div class="auth-copy">
+      <p class="eyebrow">Accounts</p>
+      <h1>Take a <span class="outline">seat</span>.</h1>
+      <p>An account holds your name, your seat at the table and your place in the lobby. Sign in to open a room and duel a real opponent.</p>
+      <p class="muted" style="margin-top:18px">Passwords are hashed with bcrypt. Sessions use a signed, httpOnly cookie.</p>
+      <p class="muted" style="margin-top:18px"><a href="/game">Play solo first →</a></p>
+    </div>
+
+    <div class="auth-forms">
+      <section class="panel form-panel">
+        <h2>Sign in</h2>
+        <p class="sub">Welcome back to the table.</p>
+        <form id="signin-form" novalidate>
+          <p class="form-msg" id="signin-msg" role="status"></p>
+          <div class="field">
+            <label for="signin-identifier">Username or email</label>
+            <input id="signin-identifier" name="identifier" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="signin-password">Password</label>
+            <input id="signin-password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <div class="check-row">
+            <input id="signin-remember" name="remember" type="checkbox" checked />
+            <label for="signin-remember">Remember me for 30 days</label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section class="panel form-panel">
+        <h2>Create an account</h2>
+        <p class="sub">Free. No card purchases.</p>
+        <form id="signup-form" novalidate>
+          <p class="form-msg" id="signup-msg" role="status"></p>
+          <div class="field">
+            <label for="signup-username">Username</label>
+            <input id="signup-username" name="username" autocomplete="username" minlength="3" maxlength="20" placeholder="3–20 letters, numbers, _" required />
+          </div>
+          <div class="field">
+            <label for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div class="check-row">
+            <input id="signup-remember" name="remember" type="checkbox" checked />
+            <label for="signup-remember">Keep me signed in</label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Wyrd Deck · Rank &amp; Ruin</span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/lobby">Lobby</a>
+      <a href="/game">Wyrd Deck</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/auth.js"></script>
+</body>
+</html>

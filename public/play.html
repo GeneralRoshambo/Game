@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Live table — Rank &amp; Ruin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/tactics/style.css" />
+<link rel="stylesheet" href="/play.css" />
+</head>
+<body>
+<div id="app">
+
+  <header class="site-nav">
+    <a class="brand" href="/lobby">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">Rank &amp; Ruin<small>Live table</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="/lobby">Lobby</a>
+      <a href="/">Home</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="room-chip" id="room-chip">—</span>
+      <a class="btn btn-sm" href="/lobby">Leave</a>
+    </div>
+  </header>
+
+  <section class="screen active" id="play-screen">
+    <header class="match-bar">
+      <div class="seat seat-you">
+        <span class="seat-label">You</span>
+        <span class="seat-name" id="you-name">…</span>
+        <span class="seat-stats" id="you-stats"></span>
+      </div>
+      <div class="turn-indicator" id="turn-indicator">Connecting…</div>
+      <div class="seat seat-foe">
+        <span class="seat-label">Opponent</span>
+        <span class="seat-name" id="foe-name">…</span>
+        <span class="seat-stats" id="foe-stats"></span>
+      </div>
+    </header>
+
+    <div class="board-3x3">
+      <div class="marker enemy-marker" id="marker-top"><span class="marker-icon">👹</span><span class="marker-label">Enemy</span></div>
+      <div class="battlefield" id="view-row-0"></div>
+      <div class="battlefield battlefield-mid" id="view-row-1"></div>
+      <div class="battlefield" id="view-row-2"></div>
+      <div class="marker player-marker" id="marker-bottom"><span class="marker-icon">🧍</span><span class="marker-label">You</span></div>
+    </div>
+
+    <div class="prompt" id="prompt">Waiting for an opponent…</div>
+
+    <div class="action-panel" id="action-panel"></div>
+
+    <div class="hand-wrap"><div class="hand" id="hand"></div></div>
+
+    <div class="action-row">
+      <button class="btn" id="btn-cancel" disabled>Cancel</button>
+      <button class="btn btn-primary" id="btn-end" disabled>End turn</button>
+    </div>
+
+    <div class="log-panel" id="log"></div>
+  </section>
+
+  <div class="waiting" id="waiting">
+    <div class="waiting-card">
+      <p class="eyebrow">Table open</p>
+      <h2>Waiting for an opponent</h2>
+      <p>Share this room code:</p>
+      <div class="big-code" id="waiting-code">······</div>
+      <p class="muted" id="waiting-hint">The match starts as soon as the second player joins.</p>
+      <a class="btn btn-sm" href="/lobby">Back to the lobby</a>
+    </div>
+  </div>
+
+  <div class="waiting" id="gameover" hidden>
+    <div class="waiting-card">
+      <p class="eyebrow">Match over</p>
+      <h2 id="over-title">Result</h2>
+      <p id="over-text" class="muted"></p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="/lobby">Back to the lobby</a>
+        <a class="btn" href="/game">Play Wyrd Deck</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="/play.js"></script>
+</body>
+</html>

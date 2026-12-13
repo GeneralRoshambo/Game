@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lobby — Wyrd Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-text">Wyrd Deck<small>Community card games</small></span>
+  </a>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/game">Wyrd Deck</a>
+    <a href="/tactics/">Rank &amp; Ruin</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-sm" id="btn-signout" type="button">Sign out</button>
+  </div>
+</header>
+
+<main class="wrap" id="lobby-root" hidden>
+  <div class="lobby-head">
+    <div>
+      <p class="eyebrow">Lobby</p>
+      <h1>Pick a table.</h1>
+      <p>Open a room, share the code, and the match starts when your opponent joins.</p>
+    </div>
+    <div class="who">
+      <span class="avatar" id="avatar">?</span>
+      <span>
+        <span class="who-name" id="who-name">…</span>
+        <span class="muted">signed in</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="lobby-grid">
+    <div class="stack">
+      <section class="panel panel-tight">
+        <h2>Open rooms</h2>
+        <p class="sub">Rooms waiting for a second player. Join one with a click.</p>
+        <div class="room-list" id="room-list"></div>
+      </section>
+
+      <section class="panel panel-tight">
+        <h2>Online players</h2>
+        <p class="sub">Players active in the last two minutes.</p>
+        <div class="player-list" id="player-list"></div>
+      </section>
+
+      <section class="panel panel-tight">
+        <h2>Your tables</h2>
+        <p class="sub">Rooms you host or already joined.</p>
+        <div class="room-list" id="mine-list"></div>
+        <div class="divider"></div>
+        <h2 style="font-size:15px">Solo runs</h2>
+        <p class="sub">No opponent needed.</p>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="/game">Wyrd Deck</a>
+          <a class="btn btn-sm" href="/tactics/">Rank &amp; Ruin</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel panel-tight">
+        <h2>Create a room</h2>
+        <p class="sub">You get a six-character code to share.</p>
+        <p class="form-msg" id="create-msg" role="status"></p>
+        <form id="create-form">
+          <div class="field">
+            <label for="room-name">Room name</label>
+            <input id="room-name" maxlength="40" placeholder="Friday night duel" />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Create room</button>
+        </form>
+      </section>
+
+      <section class="panel panel-tight">
+        <h2>Join by code</h2>
+        <p class="sub">Type the code your opponent sent you.</p>
+        <p class="form-msg" id="join-msg" role="status"></p>
+        <form class="code-form" id="join-form">
+          <input id="join-code" maxlength="8" placeholder="ABC123" aria-label="Room code" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Join</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Wyrd Deck · Rank &amp; Ruin</span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/game">Wyrd Deck</a>
+      <a href="/tactics/">Rank &amp; Ruin</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/lobby.js"></script>
+</body>
+</html>

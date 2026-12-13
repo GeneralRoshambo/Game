@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# secrets and local config
+.env
+.env.local
+.env.*.local
+
+# local database
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# logs and OS files
+*.log
+.DS_Store
